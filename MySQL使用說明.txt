@@ -1,0 +1,15 @@
+MySQL 設定與開啟
+
+1. 關閉眼底辨識系統。
+2. 雙擊「設定MySQL.command」。
+3. 主機 127.0.0.1、連接埠 3306、帳號 root 通常可以直接按 Enter；密碼請輸入這台 Mac 的 MySQL 管理員密碼（不是系統登入密碼 123，也不是 Mac 登入密碼）。
+4. 設定成功後，畫面會列出新資料庫名稱 retina_project_開頭；請記下。
+5. 重新開啟系統，就會連線到 MySQL。
+
+用 MySQL Workbench 查看：
+開啟 Applications 裡的 MySQLWorkbench → 新增連線 → Hostname: 127.0.0.1 → Port: 3306 → Username: root → 輸入 MySQL 密碼。
+連線後在 SCHEMAS 按重新整理，展開上一步的新資料庫 → Tables → 對資料表按右鍵 → Select Rows - Limit 1000。
+
+SQLite 原檔與還原備份均保留，不會刪除。設定成功前不切換。
+系統專用連線設定存於 data/mysql.json，內含專用帳號密碼，請勿公開分享。
+使用 MySQL 後，搬動系統資料夾不會搬動 MySQL 內的資料；備份需另外匯出 MySQL 資料庫。
